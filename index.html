@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>GenSpeak 2000: learn Gen Z and Gen Alpha slang, for grown-ups</title>
+    <meta name="description" content="A dotcom-era course in rizz, no cap, skibidi and 6-7 for parents and grandparents. Lessons, a two-way translator, a pop quiz and a printable diploma. Day 8 of Advent of AI Slop." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="GenSpeak 2000: Gen Z and Gen Alpha slang for grown-ups" />
+    <meta property="og:description" content="Learn what your grandkids are saying, on the information superhighway. Lessons, a translator, a pop quiz and a diploma for the fridge." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +16,144 @@
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="8" name="Learning languages"></advent-badge>
+
+    <div id="splash" role="dialog" aria-label="Connecting">
+      <div class="win">
+        <div class="titlebar"><span>Connect To GenSpeak Online</span><span class="tb-x" aria-hidden="true">x</span></div>
+        <div class="win-body">
+          <div class="splash-row">
+            <svg class="modem" viewBox="0 0 64 40" aria-hidden="true">
+              <rect x="2" y="12" width="60" height="22" rx="3" fill="#d8d4c8" stroke="#555" />
+              <rect x="6" y="26" width="52" height="4" fill="#bbb" />
+              <circle class="led l1" cx="12" cy="19" r="2.4" />
+              <circle class="led l2" cx="20" cy="19" r="2.4" />
+              <circle class="led l3" cx="28" cy="19" r="2.4" />
+              <circle class="led l4" cx="36" cy="19" r="2.4" />
+              <text x="44" y="22" font-size="7" font-family="Arial" fill="#333">56K</text>
+            </svg>
+            <div>
+              <p id="splash-status">Dialing 1-800-GEN-SPEAK...</p>
+              <div class="progress"><div id="splash-bar"></div></div>
+            </div>
+          </div>
+          <div class="splash-buttons">
+            <button type="button" class="btn" id="splash-sound">Connect with modem sound</button>
+            <button type="button" class="btn" id="splash-skip">Skip</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page">
+      <header class="masthead">
+        <div class="logo-row">
+          <svg class="globe" viewBox="0 0 60 60" aria-hidden="true">
+            <defs>
+              <radialGradient id="g-globe" cx="35%" cy="30%">
+                <stop offset="0" stop-color="#9ff" />
+                <stop offset="0.5" stop-color="#27c" />
+                <stop offset="1" stop-color="#013" />
+              </radialGradient>
+            </defs>
+            <circle cx="30" cy="30" r="27" fill="url(#g-globe)" />
+            <g class="land" fill="#3c3" opacity="0.85">
+              <path d="M14 18c6-4 12-2 14 2s-2 8 2 10 4 8-2 10-10-4-12-8-8-10-2-14z" />
+              <path d="M36 12c6 0 12 6 12 10s-6 2-8 6-6 0-6-6 0-10 2-10z" />
+              <path d="M38 38c4-2 10 0 10 4s-6 8-10 6-4-8 0-10z" />
+            </g>
+            <ellipse cx="30" cy="30" rx="27" ry="10" fill="none" stroke="#fff" stroke-opacity="0.4" />
+            <ellipse cx="30" cy="30" rx="10" ry="27" fill="none" stroke="#fff" stroke-opacity="0.4" />
+          </svg>
+          <div>
+            <h1 class="wordart">GenSpeak 2000</h1>
+            <p class="tagline">Deluxe Online Edition &middot; <em>Learn the Lingo of Today's Youth!</em></p>
+          </div>
+          <div class="starburst" aria-hidden="true"><span>NOW<br />w/ Gen<br />Alpha!</span></div>
+        </div>
+        <div class="ticker" aria-label="News">
+          <div class="ticker-track">
+            <span>*** NEW!!! Lesson 31: What is "6-7" and why won't it stop?? ***</span>
+            <span>*** Over 1 MILLION grandparents served ***</span>
+            <span>*** "Skibidi" explained by EXPERTS (we asked a 9 year old) ***</span>
+            <span>*** Warning: words on this site may become cringe at any moment ***</span>
+            <span>*** Remember to log off so Grandma can use the phone ***</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <nav class="sidebar" aria-label="Sections">
+          <div class="side-title">Navigation</div>
+          <a href="#home" data-view="home"><span class="bullet" aria-hidden="true"></span>Home Page</a>
+          <a href="#lessons" data-view="lessons"><span class="bullet" aria-hidden="true"></span>Lessons</a>
+          <a href="#translator" data-view="translator"><span class="bullet" aria-hidden="true"></span>Translator</a>
+          <a href="#quiz" data-view="quiz"><span class="bullet" aria-hidden="true"></span>Pop Quiz!</a>
+          <a href="#guestbook" data-view="guestbook"><span class="bullet" aria-hidden="true"></span>Guestbook</a>
+          <div class="side-box">
+            <div class="side-title small">Hit Counter</div>
+            <div class="counter" id="counter" aria-label="Visitor count"></div>
+            <div class="tiny">since Jan 1, 2000</div>
+          </div>
+          <div class="side-box">
+            <button type="button" class="btn small" id="sound-toggle" aria-pressed="false">Sound: OFF</button>
+          </div>
+          <div class="side-box badges" aria-hidden="true">
+            <span class="b88 b-ie">Best viewed<br /><b>800x600</b></span>
+            <span class="b88 b-y2k">Y2K<br /><b>COMPLIANT</b></span>
+            <span class="b88 b-np">Made with<br /><b>Notepad</b></span>
+          </div>
+        </nav>
+
+        <main id="app">
+          <section id="view-home" class="view"></section>
+          <section id="view-lessons" class="view"></section>
+          <section id="view-translator" class="view"></section>
+          <section id="view-quiz" class="view"></section>
+          <section id="view-guestbook" class="view"></section>
+        </main>
+      </div>
+
+      <footer class="footer">
+        <div class="construction" aria-hidden="true"></div>
+        <p class="webring">
+          &lt;&lt; <a href="#home">Prev</a> | Member of the <b>Hip Grandparents WebRing</b> | <a href="#lessons">Random</a> | <a href="#guestbook">Next</a> &gt;&gt;
+        </p>
+        <p class="tiny">
+          &copy; 2000 GenSpeak Online, a totally made-up company. All slang is property of teenagers and will be revoked without notice.
+          This page has no cookies (but Grandma has some in the kitchen).
+        </p>
+      </footer>
+    </div>
+
+    <div id="floppy" aria-live="polite">
+      <div class="bubble" id="floppy-bubble">
+        <button type="button" class="bubble-x" id="floppy-close" aria-label="Close tip">x</button>
+        <b>Professor Floppy says:</b>
+        <p id="floppy-text"></p>
+        <button type="button" class="btn small" id="floppy-next">Another tip!</button>
+      </div>
+      <button type="button" class="floppy-guy" id="floppy-guy" aria-label="Professor Floppy, click for a tip">
+        <svg viewBox="0 0 60 64" aria-hidden="true">
+          <rect x="4" y="6" width="52" height="52" rx="3" fill="#1d3f8f" stroke="#0a1d4a" stroke-width="2" />
+          <rect x="16" y="6" width="28" height="16" fill="#c9ced6" />
+          <rect x="34" y="9" width="6" height="10" fill="#1d3f8f" />
+          <rect x="12" y="32" width="36" height="24" fill="#f4f1e6" />
+          <line x1="15" y1="38" x2="45" y2="38" stroke="#c33" stroke-width="1" />
+          <circle cx="23" cy="45" r="4" fill="#fff" stroke="#222" />
+          <circle cx="37" cy="45" r="4" fill="#fff" stroke="#222" />
+          <circle class="pupil" cx="24" cy="46" r="1.8" fill="#222" />
+          <circle class="pupil" cx="38" cy="46" r="1.8" fill="#222" />
+          <path d="M25 52q5 3 10 0" stroke="#222" stroke-width="1.5" fill="none" />
+          <rect x="18" y="40" width="10" height="2" fill="#222" />
+          <rect x="32" y="40" width="10" height="2" fill="#222" />
+          <circle cx="23" cy="45" r="5.5" fill="none" stroke="#222" stroke-width="1.2" />
+          <circle cx="37" cy="45" r="5.5" fill="none" stroke="#222" stroke-width="1.2" />
+          <line x1="28.5" y1="45" x2="31.5" y2="45" stroke="#222" stroke-width="1.2" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="diploma-print" aria-hidden="true"></div>
   </body>
 </html>
